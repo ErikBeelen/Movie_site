@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="quiz.js" defer></script>
+</head>
+<body class="keuze">
+
+    <!-- Navigatiebalk -->
+     <header>
+        <nav>
+            <div class="logo">
+                <h1>Explosive Cinema</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="film.html">Films</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="over_ons.html">About us</a></li>
+                <li class="profile" id="profile-item">
+                    <a href="login.html" class="sign-in" id="sign-in">Sign In</a>
+                    <div class="profile-icon" id="profile-icon">
+                        <img src="profile-icon.png" alt="Profiel" class="profile-img" id="profile-img">
+                    </div>
+                </li>
+                <li>
+                    <form action="#" method="get" class="search-form">
+                        <input type="text" placeholder="Zoeken..." name="search" id="search">
+                        <button type="submit">🔍</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+<main class="quiz-container">
+    <!-- Quiz Content -->
+    <div id="begin">
+        <h1 id="welkom">Welkom bij de Film Quiz!</h1>
+        <button id="start" onclick="startquiz()">Start spel</button>
+    </div>
+
+    <!-- Quiz Content (verbergt de vragen totdat op Start Spel wordt gedrukt) -->
+    <div id="quiz">
+        <div id="getal"></div>
+        <h1 class="actiefilm">Actiefilm Trivia</h1>
+        <h2 id="vraag"></h2>
+        <ul id="optie"></ul>
+        <div id="resultaat"></div>
+        <!-- De Volgende knop is pas zichtbaar na het kiezen van een antwoord -->
+        <button id="volgend" onclick="volgend_vraag()">Volgende vraag</button>
+    </div>
+
+    <!-- Exit en Restart knoppen (standaard verborgen) -->
+    <div id="button">
+        <button onclick="restartQuiz()" id="restart">🔄 Restart</button>
+        <button onclick="exitQuiz()" id="exit">🚪 Exit</button>
+    </div>
+
+</main>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Actie Movie | Alle rechten voorbehouden</p>
+            <p>Contact: <a href="mailto:info@actiemovie.com">info@actiemovie.com</a></p>
+            <p><a href="#">Privacybeleid</a> | <a href="#">Voorwaarden</a></p>
+            <a href="over_ons.html">Over ons</a>
+        </div>
+    </footer>
+
+</body>
+</html>

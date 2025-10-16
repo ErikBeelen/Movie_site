@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actie Movie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigatiebalk -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Explosive cinema</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="film.html">Films</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="over_ons.html">About us</a></li>
+                <!-- Verbergen de profielfoto als niet ingelogd -->
+                <li class="profile">
+                    <a href="login.php" class="sign-in">Sign In</a>
+                    <div class="profile-icon">
+                        <img src="profile-icon.png" alt="Profiel" class="profile-img">
+                    </div>
+                </li>
+                <li>
+                    <form action="#" method="get" class="search-form">
+                        <input type="text" placeholder="Zoeken..." name="search" id="search">
+                        <button type="submit">🔍</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hoofdsectie alle films -->
+
+    <h1 class="Actie">ACTIE FILMS</h1>
+    <div id="film-container" class="film-grid"></div>
+    
+    <script>
+        fetch('http://localhost:3000/films')
+        .then(res => res.json())
+        .then(films => {
+            const container = document.getElementById('film-container');
+            films.forEach(film => {
+            const card = document.createElement('div');
+            card.classList.add('film-card');
+    
+            card.innerHTML = `
+                <a href="film_detail.html?id=${film.id}">
+                <img src="${film.afbeelding}" alt="${film.titel}" class="film-img" />
+                <h2>${film.titel}</h2>
+                </a>
+            `;
+            container.appendChild(card);
+            });
+        })
+        .catch(err => {
+            console.error('Kon films niet laden:', err);
+        });
+    </script>
+
+      
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Actie Movie | Alle rechten voorbehouden</p>
+            <p>Contact: <a href="mailto:info@actiemovie.com">info@actiemovie.com</a></p>
+            <p><a href="#">Privacybeleid</a> | <a href="#">Voorwaarden</a></p>
+            <a href="over_ons.html">About us</a>
+        </div>
+    </footer>
+
+</body>

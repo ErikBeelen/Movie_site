@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Film Detail</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+     <!-- Navigatiebalk -->
+     <header>
+        <nav>
+            <div class="logo">
+                <h1>Explosive cinema</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="film.html">Films</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="over_ons.html">About us</a></li>
+                <!-- Verbergen de profielfoto als niet ingelogd -->
+                <li class="profile">
+                    <a href="login.html" class="sign-in">Sign In</a>
+                    <div class="profile-icon">
+                        <img src="profile-icon.png" alt="Profiel" class="profile-img">
+                    </div>
+                </li>
+                <li>
+                    <form action="#" method="get" class="search-form">
+                        <input type="text" placeholder="Zoeken..." name="search" id="search">
+                        <button type="submit">🔍</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div id="film-details">
+
+        <div id="film-detail">
+            <h1 id="titel">Laden...</h1>
+            <img id="afbeelding" src="" alt="" style="width:300px;" />
+        </div>
+
+        <div id="film-detail">
+            <p><strong>Beschrijving:</strong> <span id="omschrijving"></span></p>
+            <p><strong>Duur:</strong> <span id="duur"></span> minuten</p>
+            <p><strong>Rating:</strong> <span id="rating"></span></p>
+            <p><strong>Datum van uitkomst:</strong> <span id="datum"></span></p>
+            <p><strong>Land:</strong> <span id="land"></span></p>
+            <p><strong>Taal:</strong> <span id="taal"></span></p>
+            <p><strong>Awards:</strong> <span id="awards"></span></p>
+            <a id="trailer-link" href="" target="_blank">Bekijk trailer</a>
+        </div>
+
+    </div>
+  
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+  
+      fetch(`http://localhost:3000/film/${id}`)
+        .then(res => res.json())
+        .then(film => {
+          if (film.error) {
+            document.getElementById('film-detail').innerHTML = '<p>Film niet gevonden.</p>';
+            return;
+          }
+  
+          document.getElementById('titel').textContent = film.titel;
+          document.getElementById('omschrijving').textContent = film.omschrijving;
+          document.getElementById('duur').textContent = film.duur_in_min;
+          document.getElementById('rating').textContent = film.rating || 'n.v.t.';
+          const datum = new Date(film.datum_van_uitkomst);
+          document.getElementById('datum').textContent = datum.toLocaleDateString('nl-NL');
+          document.getElementById('land').textContent = film.land_van_uitkomst;
+          document.getElementById('taal').textContent = film.taal;
+          document.getElementById('awards').textContent = film.awards;
+          document.getElementById('afbeelding').src = film.afbeelding;
+          document.getElementById('afbeelding').alt = film.titel;
+          document.getElementById('trailer-link').href = film.trailer_link;
+        })
+        .catch(err => {
+          console.error('Fout bij ophalen film:', err);
+          document.getElementById('film-detail').innerHTML = '<p>Kon film niet laden.</p>';
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Actie Movie | Alle rechten voorbehouden</p>
+            <p>Contact: <a href="mailto:info@actiemovie.com">info@actiemovie.com</a></p>
+            <p><a href="#">Privacybeleid</a> | <a href="#">Voorwaarden</a></p>
+            <a href="over_ons.html">About us</a>
+        </div>
+    </footer>
+
+  </body>  
+</html>
